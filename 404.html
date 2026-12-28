@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- HTTPS: upgrade any stray http:// subresource, then bounce http visitors to https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>
+  (function () {
+    var h = location.hostname;
+    var local = h === "localhost" || h === "127.0.0.1" || h === "" || h.endsWith(".local");
+    if (location.protocol === "http:" && !local) {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Página no encontrada — Cotizaciones Mexicanos en Toronto">
+<title>404 — Cotizaciones Mexicanos en Toronto</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="branding.js"></script>
+<script src="assets/brand.js"></script>
+<style>
+  .e404 { min-height: calc(100vh - 56px); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 60px 24px; }
+  .e404-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(72px, 14vw, 140px);
+    line-height: 1; color: var(--sft-crimson, var(--accent)); margin: 0 0 8px; }
+  .e404-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(20px, 3vw, 28px);
+    margin: 0 0 10px; }
+  .e404-body { color: var(--muted); max-width: 440px; margin: 0 0 28px; line-height: 1.6; }
+  .e404-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+  .e404-redirect { font-size: 12px; color: var(--muted); }
+  .e404-redirect b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="hostBanner"></div>
+<main class="e404">
+  <p class="e404-num">404</p>
+  <h1 class="e404-title" id="e404Title">Esta página no existe</h1>
+  <p class="e404-body" id="e404Body">La página que buscas no existe, fue movida o el enlace está roto. El sistema de cotizaciones sigue aquí.</p>
+  <div class="e404-actions">
+    <a class="btn primary" href="./" id="btnHome">Ir al inicio</a>
+    <a class="btn" href="register" id="btnRegister">Regístrate gratis</a>
+  </div>
+  <p class="e404-redirect" id="redirectText">Redirigiendo al inicio en <b id="countNum">10</b> s…</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var es = (window.App && App.uiLang) ? App.uiLang() === 'es' : true;
+  var S = es
+    ? { title: 'Esta página no existe', body: 'La página que buscas no existe, fue movida o el enlace está roto. El sistema de cotizaciones sigue aquí.',
+        home: 'Ir al inicio', register: 'Regístrate gratis', redirect: function (n) { return 'Redirigiendo al inicio en ' + n + ' s…'; } }
+    : { title: 'This page does not exist', body: "The page you're looking for doesn't exist, was moved, or the link is broken. The quotation system is still right here.",
+        home: 'Go to home', register: 'Register free', redirect: function (n) { return 'Redirecting to home in ' + n + 's…'; } };
+  document.getElementById('e404Title').textContent = S.title;
+  document.getElementById('e404Body').textContent = S.body;
+  document.getElementById('btnHome').textContent = S.home;
+  document.getElementById('btnRegister').textContent = S.register;
+
+  var secondsLeft = 10;
+  var countEl = document.getElementById('countNum');
+  var redirectEl = document.getElementById('redirectText');
+  function tick() { redirectEl.textContent = S.redirect(secondsLeft); }
+  tick();
+  var timer = setInterval(function () {
+    secondsLeft--;
+    if (secondsLeft <= 0) { clearInterval(timer); window.location.href = './'; return; }
+    tick();
+  }, 1000);
+  function cancelRedirect() { clearInterval(timer); redirectEl.style.display = 'none'; }
+  document.querySelectorAll('.e404-actions a').forEach(function (el) { el.addEventListener('click', cancelRedirect, { once: true }); });
+  document.addEventListener('keydown', cancelRedirect, { once: true });
+  document.addEventListener('scroll', cancelRedirect, { once: true, passive: true });
+})();
+</script>
+</body>
+</html>
