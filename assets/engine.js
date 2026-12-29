@@ -290,7 +290,7 @@ var Engine = (function () {
     log(ctx, str(user.companyIds).split(',')[0], 'User ' + (user.contactEmail || user.email), 'login');
   }
   function newCompanyRow(p, plan) {
-    var lang = p.language === 'en' ? 'en' : 'es', cur = str(p.currency || 'MXN').toUpperCase();
+    var lang = p.language === 'en' ? 'en' : 'es', cur = str(p.currency || 'CAD').toUpperCase();
     return { id: uid('C'), name: str(p.business || p.name).trim() || 'Mi empresa', legalName: '', taxId: '', address: str(p.city),
       phone: str(p.phone), email: lower(p.contactEmail || p.email), website: str(p.website), logoUrl: '', slogan: '',
       primaryColor: '#1f3a5f', accentColor: '#c0392b', font: '', language: lang, currency: cur,
@@ -298,6 +298,7 @@ var Engine = (function () {
   }
   function addCompanyDefaults(store, c) {
     if (c.currency === 'MXN') store.append('TaxRates', { companyId: c.id, region: 'México', taxName: 'IVA', rate: 16 });
+    if (c.currency === 'CAD') store.append('TaxRates', { companyId: c.id, region: 'Ontario', taxName: 'HST', rate: 13 });
     var names = { MXN: 'Peso mexicano', CAD: 'Canadian Dollar', USD: 'US Dollar', EUR: 'Euro' };
     store.append('Currencies', { companyId: c.id, code: c.currency, name: names[c.currency] || c.currency, rate: 1, source: '', updated: '' });
   }
