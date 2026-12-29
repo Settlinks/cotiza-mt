@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- HTTPS: upgrade any stray http:// subresource, then bounce http visitors to https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>
+  (function () {
+    var h = location.hostname;
+    var local = h === "localhost" || h === "127.0.0.1" || h === "" || h.endsWith(".local");
+    if (location.protocol === "http:" && !local) {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aviso de Privacidad / Privacy Notice — Cotizaciones Mexicanos en Toronto">
+<title>Aviso de Privacidad / Privacy Notice — Cotizaciones Mexicanos en Toronto</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="branding.js"></script>
+<script src="assets/brand.js"></script>
+<style>
+  .policy { max-width: 820px; margin: 0 auto; line-height: 1.65; }
+  .policy h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; margin: 8px 0 4px; }
+  .policy h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 26px 0 6px; }
+  .policy ul { padding-left: 22px; margin: 6px 0; }
+  .policy li { margin: 4px 0; }
+  .policy .summary { border-left: 4px solid var(--sft-crimson, var(--accent)); background: var(--bg); padding: 12px 16px; border-radius: 6px; }
+  .policy .meta { color: var(--muted); font-size: 13px; }
+  .policy .legal { color: var(--muted); font-size: 12px; margin-top: 28px; }
+  .policy-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  [data-l][hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="hostBanner"></div>
+<main>
+<div class="policy">
+  <div class="policy-top">
+    <a href="./" id="lnkBack"></a>
+    <div id="langSlot"></div>
+  </div>
+
+  <!-- ===================== ESPAÑOL ===================== -->
+  <article data-l="es">
+    <h1>Aviso de Privacidad</h1>
+    <p class="meta">Cotizaciones Mexicanos en Toronto · Vigente desde el <span class="eff"></span></p>
+
+    <p class="summary"><b>En resumen:</b> solo pedimos los datos que necesitamos para que puedas cotizar. Los usamos únicamente para darte el servicio y mejorar nuestros sistemas. <b>No vendemos tu información</b> ni la compartimos con terceros para publicidad.</p>
+
+    <h2>1. Quiénes somos</h2>
+    <p>Este sitio de cotizaciones es operado por <b>Mexicanos en Toronto</b> ("nosotros"), una comunidad con sede en Ontario, Canadá. Somos responsables de la información personal que recopilamos mediante este sistema. Puedes escribirnos en <a class="mail"></a>.</p>
+
+    <h2>2. Qué información recopilamos</h2>
+    <ul>
+      <li><b>Cotización sin registro (invitado):</b> tu nombre, teléfono, correo de contacto (opcional), nombre de tu negocio (opcional) y ciudad (opcional).</li>
+      <li><b>Cuenta registrada:</b> tu correo electrónico (con un servicio de inicio de sesión o con el correo que elijas), nombre, negocio, teléfono, ciudad, sitio web, idioma y moneda preferidos, y fechas de acceso.</li>
+      <li><b>Contenido que tú creas:</b> cotizaciones, facturas, productos, impuestos, logotipo de tu empresa y los datos de tus clientes que escribas en el sistema (nombre, contacto, dirección, etc.).</li>
+      <li><b>Datos técnicos mínimos:</b> un identificador anónimo de invitado y tu idioma guardados en tu navegador, y un registro interno de acciones (por ejemplo, "se creó una cotización") para seguridad y control de abuso.</li>
+    </ul>
+    <p>No pedimos datos de tarjetas, contraseñas bancarias ni información sensible que no sea necesaria para cotizar. Por favor no la incluyas en tus cotizaciones.</p>
+
+    <h2>3. Para qué la usamos</h2>
+    <ul>
+      <li>Crear, guardar, imprimir y enviar tus cotizaciones y facturas.</li>
+      <li>Identificarte, mantener tu cuenta y evitar el uso indebido del servicio.</li>
+      <li>Contactarte sobre tu cuenta o tu uso del sistema.</li>
+      <li>Mejorar y mantener nuestros sistemas (por ejemplo, entender qué funciones se usan más). Para esto usamos información agregada o interna, nunca para venderla.</li>
+    </ul>
+
+    <h2>4. Tu consentimiento</h2>
+    <p>Al pulsar "Empezar a cotizar", "Generar cotización" o al crear una cuenta, aceptas este Aviso y nos autorizas a recopilar y usar tu información para los fines descritos. Recopilar estos datos es necesario para prestar el servicio; si no quieres proporcionarlos, no podremos generar tu cotización. Puedes retirar tu consentimiento en cualquier momento (ver sección 8), sabiendo que algunas funciones dejarán de estar disponibles.</p>
+
+    <h2>5. No vendemos tu información</h2>
+    <p>No vendemos, alquilamos ni intercambiamos tu información personal. Solo la compartimos en estos casos limitados:</p>
+    <ul>
+      <li><b>Proveedores tecnológicos que hacen funcionar el sistema:</b> utilizamos proveedores externos de alojamiento, almacenamiento en la nube, autenticación y envío de correo. Estos proveedores procesan los datos únicamente para prestarnos el servicio y están sujetos a sus propias medidas de seguridad y políticas de privacidad.</li>
+      <li><b>Tus propios clientes:</b> cuando tú decides enviarles una cotización por correo o imprimirla.</li>
+      <li><b>Obligación legal:</b> cuando una ley, orden judicial o autoridad competente lo exija.</li>
+    </ul>
+
+    <h2>6. Dónde se almacena y cómo la protegemos</h2>
+    <p>Tu información se guarda en servidores de proveedores externos de nube, que pueden estar ubicados fuera de Canadá (por ejemplo, en Estados Unidos), por lo que puede estar sujeta a las leyes de esos países. Usamos conexiones cifradas (HTTPS), acceso restringido y verificación de identidad para proteger tus datos. Ningún sistema es 100% infalible; si ocurriera una brecha de seguridad que presente un riesgo real de daño grave, te lo notificaremos y lo reportaremos a las autoridades según lo exige la ley canadiense.</p>
+
+    <h2>7. Cuánto tiempo la conservamos</h2>
+    <p>Conservamos tu información mientras tu cuenta o tus cotizaciones estén activas, o mientras sea necesario para prestarte el servicio y cumplir obligaciones legales. Después la eliminamos o la anonimizamos. Puedes pedir su eliminación antes (sección 8).</p>
+
+    <h2>8. Tus derechos</h2>
+    <p>Conforme a la ley federal canadiense de protección de información personal (PIPEDA), puedes en cualquier momento:</p>
+    <ul>
+      <li>Pedir acceso a la información personal que tenemos sobre ti.</li>
+      <li>Pedir que corrijamos datos incorrectos o incompletos.</li>
+      <li>Retirar tu consentimiento o pedir que eliminemos tu información y tu cuenta.</li>
+      <li>Presentar una queja con nosotros; si no quedas satisfecho, puedes acudir al Comisionado de Privacidad de Canadá (<a href="https://www.priv.gc.ca/" target="_blank" rel="noopener noreferrer">priv.gc.ca</a>).</li>
+    </ul>
+    <p>Escríbenos a <a class="mail"></a>. Responderemos en un plazo razonable, normalmente dentro de 30 días.</p>
+
+    <h2>9. Menores de edad</h2>
+    <p>Este servicio es para negocios y adultos. No recopilamos intencionalmente información de menores de 18 años. Si crees que lo hicimos, avísanos y la eliminaremos.</p>
+
+    <h2>10. Correos electrónicos</h2>
+    <p>Los correos que el sistema envía son los que tú solicitas (por ejemplo, enviar una cotización a tu cliente) o avisos relacionados con tu cuenta. No enviamos publicidad no solicitada, conforme a la ley canadiense anti-spam (CASL).</p>
+
+    <h2>11. Información de tus clientes</h2>
+    <p>Si registras datos de tus propios clientes en el sistema, tú eres responsable de contar con su consentimiento para hacerlo. Nosotros solo los almacenamos para ti, no los usamos para otros fines.</p>
+
+    <h2>12. Cambios a este Aviso</h2>
+    <p>Podemos actualizar este Aviso. Publicaremos la versión vigente en esta página con su fecha. Si los cambios son importantes, te lo comunicaremos por un medio razonable.</p>
+
+    <p class="legal">Este Aviso está redactado para cumplir con la legislación aplicable en Ontario y Canadá, en particular la Personal Information Protection and Electronic Documents Act (PIPEDA) y la Canada's Anti-Spam Legislation (CASL). Es un documento informativo y no constituye asesoría legal.</p>
+  </article>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <article data-l="en" hidden>
+    <h1>Privacy Notice</h1>
+    <p class="meta">Mexicanos en Toronto Quotations · Effective <span class="eff"></span></p>
+
+    <p class="summary"><b>In short:</b> we only ask for the data we need so you can create quotes. We use it only to provide the service and improve our systems. <b>We do not sell your information</b> or share it with third parties for advertising.</p>
+
+    <h2>1. Who we are</h2>
+    <p>This quotation site is operated by <b>Mexicanos en Toronto</b> ("we", "us"), a community based in Ontario, Canada. We are responsible for the personal information we collect through this system. You can reach us at <a class="mail"></a>.</p>
+
+    <h2>2. What we collect</h2>
+    <ul>
+      <li><b>Quoting without registering (guest):</b> your name, phone number, contact email (optional), business name (optional) and city (optional).</li>
+      <li><b>Registered account:</b> your email address (via a sign-in service or the email you choose), name, business, phone, city, website, preferred language and currency, and sign-in dates.</li>
+      <li><b>Content you create:</b> quotes, invoices, products, taxes, your company logo, and the details of your own clients that you enter (name, contact, address, etc.).</li>
+      <li><b>Minimal technical data:</b> an anonymous guest identifier and your language setting stored in your browser, and an internal activity log (for example, "a quote was created") for security and abuse prevention.</li>
+    </ul>
+    <p>We do not ask for payment card numbers, banking passwords or other sensitive information that is not needed to quote. Please do not include them in your quotes.</p>
+
+    <h2>3. How we use it</h2>
+    <ul>
+      <li>To create, save, print and send your quotes and invoices.</li>
+      <li>To identify you, maintain your account and prevent misuse of the service.</li>
+      <li>To contact you about your account or your use of the system.</li>
+      <li>To improve and maintain our systems (for example, understanding which features are used most). We use aggregated or internal information for this, never to sell it.</li>
+    </ul>
+
+    <h2>4. Your consent</h2>
+    <p>By clicking "Start quoting", "Generate Quote" or creating an account, you accept this Notice and authorize us to collect and use your information for the purposes described. Collecting this data is necessary to provide the service; if you prefer not to provide it, we will not be able to generate your quote. You can withdraw your consent at any time (see section 8), understanding that some features will then no longer be available.</p>
+
+    <h2>5. We do not sell your information</h2>
+    <p>We do not sell, rent or trade your personal information. We only share it in these limited cases:</p>
+    <ul>
+      <li><b>Technology providers that run the system:</b> we use third-party providers for hosting, cloud storage, authentication and email delivery. These providers process data only to provide the service to us and are subject to their own security measures and privacy policies.</li>
+      <li><b>Your own clients:</b> when you choose to email them a quote or print it.</li>
+      <li><b>Legal requirement:</b> when required by law, a court order or a competent authority.</li>
+    </ul>
+
+    <h2>6. Where it is stored and how we protect it</h2>
+    <p>Your information is stored on the servers of third-party cloud providers, which may be located outside Canada (for example, in the United States) and may therefore be subject to the laws of those countries. We use encrypted connections (HTTPS), restricted access and identity verification to protect your data. No system is 100% infallible; if a security breach occurs that creates a real risk of significant harm, we will notify you and report it to the authorities as Canadian law requires.</p>
+
+    <h2>7. How long we keep it</h2>
+    <p>We keep your information while your account or quotes are active, or as long as needed to provide the service and meet legal obligations. After that we delete or anonymize it. You may ask for earlier deletion (section 8).</p>
+
+    <h2>8. Your rights</h2>
+    <p>Under Canada's federal private-sector privacy law (PIPEDA), you may at any time:</p>
+    <ul>
+      <li>Ask for access to the personal information we hold about you.</li>
+      <li>Ask us to correct inaccurate or incomplete information.</li>
+      <li>Withdraw your consent or ask us to delete your information and account.</li>
+      <li>File a complaint with us; if you are not satisfied, you may contact the Office of the Privacy Commissioner of Canada (<a href="https://www.priv.gc.ca/" target="_blank" rel="noopener noreferrer">priv.gc.ca</a>).</li>
+    </ul>
+    <p>Write to us at <a class="mail"></a>. We will respond within a reasonable time, normally within 30 days.</p>
+
+    <h2>9. Children</h2>
+    <p>This service is intended for businesses and adults. We do not knowingly collect information from anyone under 18. If you believe we have, tell us and we will delete it.</p>
+
+    <h2>10. Emails</h2>
+    <p>Emails sent by the system are those you request (for example, sending a quote to your client) or notices about your account. We do not send unsolicited marketing, in line with Canada's Anti-Spam Legislation (CASL).</p>
+
+    <h2>11. Your clients' information</h2>
+    <p>If you enter details about your own clients, you are responsible for having their consent to do so. We only store them on your behalf and do not use them for other purposes.</p>
+
+    <h2>12. Changes to this Notice</h2>
+    <p>We may update this Notice. The current version will be posted on this page with its date. If changes are significant, we will let you know by a reasonable means.</p>
+
+    <p class="legal">This Notice is written to align with the laws that apply in Ontario and Canada, in particular the Personal Information Protection and Electronic Documents Act (PIPEDA) and Canada's Anti-Spam Legislation (CASL). It is informational and is not legal advice.</p>
+  </article>
+</div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== EDIT HERE: the only two values you should need to change ===== */
+  var CONTACT_EMAIL = 'privacy@mexicanos-en-toronto.com';
+  var EFFECTIVE = { es: '28 de diciembre de 2026', en: 'December 28, 2026' };
+  /* ==================================================================== */
+
+  var es = App.uiLang() === 'es', lang = es ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-l]'), function (a) { a.hidden = a.getAttribute('data-l') !== lang; });
+  Array.prototype.forEach.call(document.querySelectorAll('.eff'), function (s) { s.textContent = EFFECTIVE[lang]; });
+  Array.prototype.forEach.call(document.querySelectorAll('a.mail'), function (a) { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
+  document.getElementById('lnkBack').textContent = es ? '← Volver a cotizaciones' : '← Back to quotations';
+  document.getElementById('langSlot').appendChild(App.langToggle());
+  if (window.Brand && Brand.ok) document.getElementById('hostBanner').innerHTML = Brand.banner(lang).replace(/<a class="btn primary"[^>]*>.*?<\/a>/, '');
+})();
+</script>
+</body>
+</html>
