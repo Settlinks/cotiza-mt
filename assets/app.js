@@ -79,7 +79,7 @@ var App = (function () {
   }
   function money(n, currency, lang) {
     try {
-      return new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-CA', { style: 'currency', currency: currency || 'MXN', currencyDisplay: 'narrowSymbol' }).format(Number(n) || 0);
+      return new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-CA', { style: 'currency', currency: currency || 'CAD', currencyDisplay: 'narrowSymbol' }).format(Number(n) || 0);
     } catch (e) { return (Number(n) || 0).toFixed(2); }
   }
   var MONTHS = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
