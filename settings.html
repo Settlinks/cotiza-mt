@@ -160,7 +160,7 @@ App.init({ roles: ['owner', 'admin'] }).then(function (cfg) {
   Object.keys(labels).forEach(function (k) { $('#' + k).textContent = labels[k]; });
   $('#counterReset').options[0].textContent = L('Never', 'Nunca'); $('#counterReset').options[1].textContent = L('Every year', 'Cada año');
   $('#amountWordsStyle').options[0].textContent = L('In words: and Seventy Two Cents', 'Con letra: CON SETENTA Y DOS CENTAVOS');
-  $('#amountWordsStyle').options[1].textContent = L('As fraction: 72/100', 'Como fracción: 72/100 MXN');
+  $('#amountWordsStyle').options[1].textContent = L('As fraction: 72/100', 'Como fracción: 72/100');
   $('#taxMode').options[0].textContent = L('After discount', 'Después del descuento'); $('#taxMode').options[1].textContent = L('Before discount', 'Antes del descuento');
   if (App.qs('welcome')) { $('#welcome').hidden = false; $('#welcome').textContent = L('Welcome. Fill in your company details once; every quote will use them.', 'Bienvenido. Captura los datos de tu empresa una sola vez; todas las cotizaciones los usarán.'); }
 
