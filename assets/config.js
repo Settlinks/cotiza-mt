@@ -8,7 +8,7 @@ window.QS_CONFIG = {
   // Leave empty: 'google' when apiUrl is filled in, otherwise 'demo'.
   mode: '',
   // Apps Script web app URL ending in /exec (Deploy > Manage deployments)
-  apiUrl: 'https://script.google.com/macros/s/AKfycbwtGu8csXeURNCc0WbxmcAOugan5LyA-i4lJAfFoEzihAI_9vqMhzYCyQFoLEKEVYT3/exec',
+  apiUrl: 'https://script.google.com/macros/s/AKfycby2YZ6Kp2cnBtDm1L4aR7TsUad6VQF0k_1M7WQR0k18dyqdsJ8KgsooWVgaAhpXPVs-/exec',
   // OAuth 2.0 Web client ID from Google Cloud Console (same value as the GOOGLE_CLIENT_ID script property)
   googleClientId: '773778156351-e1s3j492nqqnbnp24o0eq3ddq97u8mfo.apps.googleusercontent.com',
   appName: 'Cotiza Mexicanos en Toronto',
