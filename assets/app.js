@@ -268,8 +268,8 @@ var App = (function () {
     var mail = null, timer = null;
     $('#mNote', box).textContent = canSend
       ? L('Sent from the system\'s Gmail account with your company name; replies go to your company email.', 'Se envía desde la cuenta de Gmail del sistema con el nombre de tu empresa; las respuestas llegan al correo de tu empresa.')
-      : L('Without registering, open the email in your own email app, or copy it and paste it into a new Gmail or Outlook message. Register for free to send it directly with your own branding.',
-        'Sin registro, abre el correo en tu propia app, o cópialo y pégalo en un mensaje nuevo de Gmail u Outlook. Regístrate gratis para enviarlo directamente con tu propia marca.');
+      : L('Without registering, open the email in your own email app (plain text only), or use "Copy formatted email" and paste it into a new Gmail or Outlook message to keep the design. Register for free to send it directly with your own branding.',
+        'Sin registro, abre el correo en tu propia app (solo texto simple), o usa "Copiar correo con formato" y pégalo en un mensaje nuevo de Gmail u Outlook para conservar el diseño. Regístrate gratis para enviarlo directamente con tu propia marca.');
     function render() {
       return API.call('renderEmail', { type: type, no: no, rev: rev, message: $('#mMsg', box).value, brand: brand }).then(function (m) {
         mail = m; if (!$('#mTo', box).value) $('#mTo', box).value = m.to || '';
