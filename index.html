@@ -107,22 +107,19 @@
       'Crea cotizaciones de inmediato. Se imprimen con la marca de este sitio. Regístrate para usar tu propio logo y enviarlas por correo.'),
     lblGName: L('Your name', 'Tu nombre'), lblGPhone: L('Phone', 'Teléfono'), lblGBusiness: L('Business (optional)', 'Negocio (opcional)'),
     privacy: L(  'By clicking "Generate Quote", you acknowledge our Privacy Notice.',
-  'Al hacer clic en "Generar cotización", reconoces nuestra Aviso de Privacidad.'),
+  'Al hacer clic en "Generar cotización", reconoces nuestro Aviso de Privacidad.'),
     btnGuest: L('Start quoting', 'Empezar a cotizar'),
     pickText: L('Choose a company', 'Elige una empresa'), lblNc: L('Company name', 'Nombre de la empresa'),
     btnNc: L('Create', 'Crear'), addCompany: L('+ New company', '+ Nueva empresa'), back: L('Sign out', 'Salir')
   };
   Object.keys(txt).forEach(function (k) {
   if (k === 'privacy') {
-    /* The directory has no dedicated privacy-notice page yet, so this links to
-       its homepage for now rather than a dead/invented URL. Swap in a real
-       privacy-notice page once one exists. */
-    var privacyUrl = es
-      ? 'https://www.mexicanos-en-toronto.com/'
-      : 'https://www.mexicanos-en-toronto.com/';
+    /* "Leer más" / "Read more" link target. Edit PRIVACY_URL below to point elsewhere
+       (see PRIVACY-README.md). 'privacy' = the privacy.html page in this site. */
+    var PRIVACY_URL = 'privacy';
 
     $('#privacy').innerHTML = txt[k] +
-      ' <a href="' + privacyUrl + '" target="_blank" rel="noopener noreferrer">' +
+      ' <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener noreferrer">' +
       L('Read more', 'Leer más') + '</a>';
   } else {
     $('#' + k).textContent = txt[k];
