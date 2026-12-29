@@ -167,7 +167,7 @@
     e.preventDefault();
     API.call('saveCompany', { companyId: '', company: { name: $('#ncName').value.trim(), language: $('#ncLang').value, currency: $('#ncCur').value,
       primaryColor: '#1f3a5f', accentColor: '#c0392b', footer: $('#ncLang').value === 'es' ? '¡Gracias por su preferencia!' : 'Thank you for your business!' },
-      taxRates: $('#ncCur').value === 'MXN' ? [{ region: 'México', taxName: 'IVA', rate: 16 }] : [],
+      taxRates: $('#ncCur').value === 'MXN' ? [{ region: 'México', taxName: 'IVA', rate: 16 }] : $('#ncCur').value === 'CAD' ? [{ region: 'Ontario', taxName: 'HST', rate: 13 }] : [],
       currencies: [{ code: $('#ncCur').value, name: { MXN: 'Peso mexicano', CAD: 'Canadian Dollar', USD: 'US Dollar', EUR: 'Euro' }[$('#ncCur').value], rate: 1 }] })
       .then(function (cfg) {
         API.Session.patch({ companyId: cfg.company.id, companyName: cfg.company.name, language: cfg.company.language });
