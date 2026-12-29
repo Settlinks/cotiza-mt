@@ -87,6 +87,7 @@
     btnRegister: L('Create my account', 'Crear mi cuenta'), lnkBack: L('Back to sign in', 'Volver a iniciar sesión')
   };
   Object.keys(txt).forEach(function (k) { $('#' + k).textContent = txt[k]; });
+  $('#lblAgree').insertAdjacentHTML('beforeend', ' <a href="privacy" target="_blank" rel="noopener noreferrer">' + L('Privacy Notice', 'Aviso de Privacidad') + '</a>');
   if (window.Brand && Brand.ok) $('#hostBanner').innerHTML = Brand.banner(es ? 'es' : 'en').replace(/<a class="btn primary"[^>]*>.*?<\/a>/, '');
   if (API.guestKey(false)) {
     $('#guestNote').hidden = false;
