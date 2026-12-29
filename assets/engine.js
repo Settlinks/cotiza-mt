@@ -747,7 +747,8 @@ var Engine = (function () {
       .concat((doc.lines || []).map(function (l) { return l.line + '. ' + str(l.description).replace(/\n/g, ' ') + ' | ' + l.qty + ' ' + str(l.unit) + ' x ' + fmtMoney(l.unitCost) + ' = ' + fmtMoney(l.amount); }))
       .concat(['', T.subtotal + ': ' + fmtMoney(doc.subtotal), num(doc.discount) ? T.discount + ': ' + fmtMoney(-num(doc.discount)) : '',
         doc.taxName ? doc.taxName + ' ' + num(doc.taxRate) + '%: ' + fmtMoney(doc.tax) : '', T.total + ': ' + fmtMoney(doc.total) + ' ' + str(doc.currency),
-        amountInWords(doc.total, doc.currency, lang, s.amountWordsStyle), '', doc.notes ? T.notes + ': ' + doc.notes : '', brand && brand.name ? T.made + ' ' + brand.name + (brand.website ? ' - ' + brand.website : '') : ''])
+        amountInWords(doc.total, doc.currency, lang, s.amountWordsStyle), '', doc.notes ? T.notes + ': ' + doc.notes : '',
+        (s.showPaymentButton && s.paymentLink) ? (s.paymentLabel || 'Pay') + ': ' + s.paymentLink : '', brand && brand.name ? T.made + ' ' + brand.name + (brand.website ? ' - ' + brand.website : '') : ''])
       .filter(function (x, i, a) { return !(x === '' && a[i - 1] === ''); }).join('\n');
     return { subject: subject, html: html, text: text, to: str(f.email) };
   }
