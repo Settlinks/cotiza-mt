@@ -44,6 +44,9 @@ textarea { min-height: 64px; resize: vertical; }
 .grid { display: grid; gap: 12px 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .grid.two { grid-template-columns: repeat(2, 1fr); }
 .grid .wide { grid-column: 1 / -1; }
+/* Settings > Defaults: keep inputs on one line even when a label wraps */
+#hDefaults + .grid { align-items: stretch; }
+#hDefaults + .grid > div:not(.wide) { display: flex; flex-direction: column; justify-content: flex-end; }
 .check { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; }
 
 button, .btn { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
