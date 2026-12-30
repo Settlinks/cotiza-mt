@@ -8,7 +8,7 @@ var App = (function () {
   var T = {
     en: {
       quotes: 'Quotes', invoices: 'Invoices', clients: 'Clients', products: 'Products', settings: 'Settings',
-      lists: 'Lists and taxes', users: 'Users', signOut: 'Sign out', save: 'Save', saved: 'Saved', cancel: 'Cancel',
+      lists: 'Lists and taxes', faq: 'Help / FAQ', users: 'Users', signOut: 'Sign out', save: 'Save', saved: 'Saved', cancel: 'Cancel',
       del: 'Delete', edit: 'Edit', add: 'Add', search: 'Search', newQuote: 'New quote', status: 'Status', all: 'All',
       number: 'Number', date: 'Date', client: 'Client', total: 'Total', actions: 'Actions', print: 'Print / PDF',
       loading: 'Loading...', none: 'Nothing here yet.', confirmDelete: 'Delete this record?', language: 'Language',
@@ -23,7 +23,7 @@ var App = (function () {
     },
     es: {
       quotes: 'Cotizaciones', invoices: 'Facturas', clients: 'Clientes', products: 'Productos', settings: 'Configuración',
-      lists: 'Listas e impuestos', users: 'Usuarios', signOut: 'Salir', save: 'Guardar', saved: 'Guardado', cancel: 'Cancelar',
+      lists: 'Listas e impuestos', faq: 'Ayuda / FAQ', users: 'Usuarios', signOut: 'Salir', save: 'Guardar', saved: 'Guardado', cancel: 'Cancelar',
       del: 'Eliminar', edit: 'Editar', add: 'Agregar', search: 'Buscar', newQuote: 'Nueva cotización', status: 'Estado', all: 'Todas',
       number: 'Folio', date: 'Fecha', client: 'Cliente', total: 'Total', actions: 'Acciones', print: 'Imprimir / PDF',
       loading: 'Cargando...', none: 'Aún no hay registros.', confirmDelete: '¿Eliminar este registro?', language: 'Idioma',
@@ -121,7 +121,8 @@ var App = (function () {
     { href: 'products', key: 'products' },
     { href: 'settings', key: 'settings', roles: ['owner', 'admin'] },
     { href: 'settings-lists', key: 'lists', roles: ['owner', 'admin'] },
-    { href: 'users', key: 'users', roles: ['owner', 'admin'] }
+    { href: 'users', key: 'users', roles: ['owner', 'admin'] },
+    { href: 'faq', key: 'faq' }
   ];
 
   var cfgCache = null;
@@ -359,13 +360,13 @@ var App = (function () {
     es: {
       back: 'Volver a Mexicanos en Toronto', sub: 'Directorio Comunitario', home: 'Inicio', dir: 'Directorio', quotes: 'Cotizaciones', about: 'Nosotros',
       tag: 'Cotizaciones profesionales para los negocios de la comunidad mexicana en Toronto. Gratis y con tu propia marca.',
-      colNav: 'Navegación', colQ: 'Cotizaciones', create: 'Crea tus cotizaciones', reg: 'Regístrate gratis', colC: 'Contacto',
+      colNav: 'Navegación', colQ: 'Cotizaciones', create: 'Crea tus cotizaciones', reg: 'Regístrate gratis', faq: 'Ayuda y preguntas frecuentes', priv: 'Aviso de Privacidad', colC: 'Contacto',
       group: 'Grupo', page: 'Página', by: 'Diseñado por YATELASA', rights: 'mexicanos-en-toronto.com · Directorio Comunitario'
     },
     en: {
       back: 'Back to Mexicanos en Toronto', sub: 'Community Directory', home: 'Home', dir: 'Directory', quotes: 'Quotations', about: 'About',
       tag: 'Professional quotations for the businesses of the Mexican community in Toronto. Free and with your own brand.',
-      colNav: 'Navigation', colQ: 'Quotations', create: 'Create your quotations', reg: 'Register free', colC: 'Contact',
+      colNav: 'Navigation', colQ: 'Quotations', create: 'Create your quotations', reg: 'Register free', faq: 'Help and FAQ', priv: 'Privacy Notice', colC: 'Contact',
       group: 'Group', page: 'Page', by: 'Designed by YATELASA', rights: 'mexicanos-en-toronto.com · Community Directory'
     }
   };
@@ -408,7 +409,9 @@ var App = (function () {
           '<a href="' + SITE + 'about' + q + '">' + esc(s.about) + '</a></div></div>' +
         '<div><div class="sft-ftitle">' + esc(s.colQ) + '</div><div class="sft-flinks">' +
           '<a href="./">' + esc(s.create) + '</a>' +
-          '<a href="register">' + esc(s.reg) + '</a></div></div>' +
+          '<a href="register">' + esc(s.reg) + '</a>' +
+          '<a href="faq">' + esc(s.faq) + '</a>' +
+          '<a href="privacy">' + esc(s.priv) + '</a></div></div>' +
         '<div><div class="sft-ftitle">' + esc(s.colC) + '</div><div class="sft-flinks">' +
           '<a href="mailto:info@mexicanos-en-toronto.com">info@mexicanos-en-toronto.com</a>' +
           '<a href="' + SITE + q + '">mexicanos-en-toronto.com</a></div></div>' +
