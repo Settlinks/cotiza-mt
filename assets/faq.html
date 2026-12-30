@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- HTTPS: upgrade any stray http:// subresource, then bounce http visitors to https -->
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>
+  (function () {
+    var h = location.hostname;
+    var local = h === "localhost" || h === "127.0.0.1" || h === "" || h.endsWith(".local");
+    if (location.protocol === "http:" && !local) {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manual, preguntas frecuentes y solución de problemas / Manual, FAQ and troubleshooting">
+<title>Ayuda y Preguntas Frecuentes / Help and FAQ — Cotizaciones Mexicanos en Toronto</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="branding.js"></script>
+<script src="assets/brand.js"></script>
+<style>
+  .faq-page { max-width: 820px; margin: 0 auto; line-height: 1.65; }
+  .faq-page h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; margin: 8px 0 4px; }
+  .faq-page h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 26px 0 6px; }
+  .faq-page ul { padding-left: 22px; margin: 6px 0; }
+  .faq-page li { margin: 4px 0; }
+  .faq-page .summary { border-left: 4px solid var(--sft-crimson, var(--accent)); background: var(--bg); padding: 12px 16px; border-radius: 6px; }
+  .faq-page .meta { color: var(--muted); font-size: 13px; }
+  .faq-page .legal { color: var(--muted); font-size: 12px; margin-top: 28px; }
+  .faq-page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .faq-page details { border: 1px solid var(--line); border-radius: 8px; background: #fff; margin: 8px 0; padding: 0 14px; }
+  .faq-page summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  .faq-page details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .faq-page ol, .faq-page ul { padding-left: 22px; }
+  .faq-page th, .faq-page td { text-align: left; vertical-align: top; padding: 6px 10px; }
+  .faq-page details > :last-child { margin-bottom: 14px; }
+  .faq-page .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .faq-page .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: #fff; text-decoration: none; }
+  [data-l][hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="hostBanner"></div>
+<main>
+<div class="faq-page">
+  <div class="faq-page-top policy-top">
+    <a href="./" id="lnkBack"></a>
+    <div id="langSlot"></div>
+  </div>
+
+  <article data-l="es">
+    <h1>Ayuda y preguntas frecuentes</h1>
+    <p class="meta">Manual para crear cotizaciones y convertirlas en facturas, con o sin cuenta, y solución de problemas.</p>
+    <div class="toc"><a href="#es-modos">Con o sin cuenta</a><a href="#es-invitado">Sin registrarte</a><a href="#es-registro">Con cuenta</a><a href="#es-cotizar">Crear una cotización</a><a href="#es-factura">Convertir a factura</a><a href="#es-problemas">Solución de problemas</a></div>
+
+    <h2 id="es-modos">1. Dos formas de usar el sistema</h2>
+    <details><summary>¿Cuál es la diferencia entre cotizar con y sin cuenta?</summary>
+    <table>
+      <tr><th></th><th>Sin registrarte (invitado)</th><th>Con cuenta gratuita</th></tr>
+      <tr><td>Crear cotizaciones y facturas</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Marca en el PDF</td><td>Con la marca de Mexicanos en Toronto</td><td>Con tu propio logo y datos</td></tr>
+      <tr><td>Enviar por correo</td><td>Abrir en tu app de correo o copiar con formato</td><td>Botón Enviar directo</td></tr>
+      <tr><td>Configuración, productos y clientes guardados</td><td>Limitado</td><td>Completo</td></tr>
+      <tr><td>Acceso desde otro dispositivo</td><td>No (solo en el mismo navegador)</td><td>Sí, con tu correo</td></tr>
+    </table>
+    </details>
+    <details><summary>¿Cuánto cuesta?</summary>
+    <p>Es gratis. Crear una cuenta no tiene costo.</p>
+    </details>
+
+    <h2 id="es-invitado">2. Manual: cotizar sin registrarte</h2>
+    <details><summary>Paso a paso</summary>
+    <ol>
+      <li>Entra a la página principal de Cotizaciones y, en "Cotizar sin registrarte", escribe tu nombre y un teléfono o correo. Negocio y ciudad son opcionales. Pulsa "Empezar a cotizar".</li>
+      <li>En el menú, abre <b>Cotizaciones</b> y pulsa <b>Nueva cotización</b> (ver sección 4).</li>
+      <li>Pulsa <b>Guardar</b>. Después podrás imprimir o guardar como PDF con el botón <b>Imprimir</b>.</li>
+      <li>Para enviarla, usa <b>Enviar por correo</b>: "Abrir en mi app de correo" abre un mensaje de texto simple; "Copiar correo con formato" copia el diseño completo para pegarlo en un correo nuevo de Gmail u Outlook.</li>
+      <li>Cuando el cliente acepte, cambia el estado a <b>Aceptada</b> y pulsa <b>Convertir a factura</b> (ver sección 5).</li>
+    </ol>
+    </details>
+    <details><summary>Cosas importantes a saber como invitado</summary>
+    <ul>
+      <li>Tus cotizaciones quedan ligadas al navegador que usaste. Si borras los datos del navegador o cambias de dispositivo, no las verás. Para conservarlas, regístrate desde el mismo navegador y pasarán a tu cuenta.</li>
+      <li>Hay un límite diario de cotizaciones nuevas para invitados. Si lo alcanzas, regístrate gratis para continuar.</li>
+      <li>Los PDF llevan la marca de este sitio. Para usar tu propio logo, regístrate.</li>
+    </ul>
+    </details>
+
+    <h2 id="es-registro">3. Manual: crear una cuenta</h2>
+    <details><summary>Paso a paso</summary>
+    <ol>
+      <li>Pulsa "Regístrate gratis". Inicia sesión con Google o con tu correo, según las opciones que veas en pantalla.</li>
+      <li>Llena tus datos: nombre, negocio, teléfono, ciudad, idioma y moneda. La moneda predeterminada es CAD (dólar canadiense). Acepta el Aviso de Privacidad y pulsa "Crear mi cuenta".</li>
+      <li>Abre <b>Configuración</b> y completa los datos de tu empresa: nombre, dirección, correo, sitio web, logo y colores.</li>
+      <li>En <b>Listas e impuestos</b> revisa tus impuestos. Para Ontario debe aparecer <b>HST 13%</b>; puedes agregar otros.</li>
+      <li>Opcional: en <b>Configuración</b> ajusta el formato del folio, los días de vigencia, y el botón de pago (marca "Mostrar botón de pago", escribe el texto y tu enlace).</li>
+      <li>Guarda <b>Clientes</b> y <b>Productos</b> que uses seguido para llenarlos más rápido en cada cotización.</li>
+    </ol>
+    </details>
+    <details><summary>¿Qué pasa con las cotizaciones que hice sin registrarme?</summary>
+    <p>Si te registras desde el mismo navegador, esas cotizaciones pasan a tu nueva cuenta.</p>
+    </details>
+
+    <h2 id="es-cotizar">4. Crear una cotización (ambos modos)</h2>
+    <details><summary>Paso a paso</summary>
+    <ol>
+      <li><b>Cotizaciones &rarr; Nueva cotización.</b></li>
+      <li><b>Cliente:</b> escribe el nombre o elige uno guardado; llena "Facturar a" y "Enviar a" si aplica. Puedes guardarlo con "+ Guardar como cliente".</li>
+      <li><b>Datos de la cotización:</b> vendedor, condiciones de pago, fechas, etc.</li>
+      <li><b>Moneda, idioma, descuento e impuesto:</b> elige CAD y HST 13% para Ontario. El idioma controla el idioma del PDF y del correo.</li>
+      <li><b>Líneas:</b> descripción, costo unitario, cantidad y unidad. Usa "+ Agregar" para más líneas. Los totales y el total con letra se calculan solos.</li>
+      <li>Pulsa <b>Guardar</b>. El folio se asigna automáticamente (por ejemplo QA0001-00).</li>
+    </ol>
+    </details>
+    <details><summary>¿Cómo funcionan las revisiones?</summary>
+    <p>Una cotización en borrador se edita libremente. Si ya fue enviada o cambió de estado y la modificas, se crea una nueva revisión (por ejemplo QA0001-01) y se conserva la anterior. Solo la última revisión se puede convertir en factura.</p>
+    </details>
+    <details><summary>¿Cómo obtengo el PDF?</summary>
+    <p>Pulsa <b>Imprimir</b> y, en la ventana de impresión de tu navegador, elige "Guardar como PDF".</p>
+    </details>
+
+    <h2 id="es-factura">5. Convertir una cotización en factura (ambos modos)</h2>
+    <details><summary>Paso a paso</summary>
+    <ol>
+      <li>Abre la cotización y cambia su estado a <b>Aceptada</b> con el selector de estado.</li>
+      <li>Aparece el botón <b>Convertir a factura</b>. Púlsalo.</li>
+      <li>Se crea la factura con los mismos datos y líneas y se abre automáticamente. La cotización queda como <b>Facturada</b> y ya no se puede editar.</li>
+      <li>En la factura puedes imprimirla, enviarla por correo y <b>registrar pagos</b>. El estado cambia a "Pago parcial" o "Pagada" según lo cobrado.</li>
+    </ol>
+    <p>Funciona igual con cuenta que sin cuenta.</p>
+    </details>
+
+    <h2 id="es-problemas">6. Solución de problemas</h2>
+    <details><summary>Me aparece IVA 16% o pesos (MXN) en lugar de HST 13% y CAD</summary>
+    <p>Tu cuenta se creó con otra configuración. Arréglalo en dos lugares: en <b>Configuración</b> cambia la moneda predeterminada a CAD, y en <b>Listas e impuestos</b> elimina IVA y agrega HST con tasa 13. Las cotizaciones ya guardadas conservan su impuesto original.</p>
+    </details>
+    <details><summary>"Abrir en mi app de correo" solo muestra texto</summary>
+    <p>Es una limitación de las apps de correo: ese botón solo puede llevar texto simple. Para conservar el diseño usa "Copiar correo con formato" y pega en un correo nuevo. Con una cuenta registrada puedes usar el botón Enviar.</p>
+    </details>
+    <details><summary>El botón de pago no aparece en el PDF</summary>
+    <p>En <b>Configuración &rarr; Pagos</b> marca "Mostrar botón de pago", escribe el texto del botón y el enlace completo (que empiece con https://) y guarda. Aplica a cotizaciones nuevas y al volver a abrir las existentes.</p>
+    </details>
+    <details><summary>No veo mis cotizaciones</summary>
+    <ul>
+      <li>Si cotizaste sin registrarte, solo se ven en el mismo navegador y dispositivo, y se pierden si borraste los datos del navegador.</li>
+      <li>Verifica que iniciaste sesión con el mismo correo que usaste antes.</li>
+      <li>Revisa el filtro de estado en la lista (pon "Todas").</li>
+    </ul>
+    </details>
+    <details><summary>No aparece el botón "Convertir a factura"</summary>
+    <p>Solo aparece cuando la cotización está en estado <b>Aceptada</b> y es su <b>última revisión</b>. Si ya fue facturada, ve a la sección Facturas.</p>
+    </details>
+    <details><summary>Me salió "Tu sesión expiró"</summary>
+    <p>Vuelve a iniciar sesión. Por seguridad, la sesión se cierra después de un tiempo.</p>
+    </details>
+    <details><summary>Llegué al límite diario de cotizaciones</summary>
+    <p>Los invitados tienen un tope diario de cotizaciones nuevas. Regístrate gratis para continuar sin ese límite o intenta de nuevo mañana.</p>
+    </details>
+    <details><summary>El mensaje al pie del PDF está en otro idioma</summary>
+    <p>Ese texto se guarda en tu empresa. Cámbialo en <b>Configuración &rarr; Mensaje al pie</b>.</p>
+    </details>
+    <details><summary>El inicio de sesión con Google no abre</summary>
+    <p>Permite las ventanas emergentes y las cookies de terceros para este sitio, o prueba con otro navegador. También puedes registrarte con tu correo.</p>
+    </details>
+    <details><summary>Algo no funciona y no está aquí</summary>
+    <p>Escríbenos a <a class="mail" href="#"></a> indicando qué estabas haciendo y, si puedes, adjunta una captura de pantalla.</p>
+    </details>
+  </article>
+
+  <article data-l="en" hidden>
+    <h1>Help and frequently asked questions</h1>
+    <p class="meta">A manual for creating quotes and converting them into invoices, with or without an account, plus troubleshooting.</p>
+    <div class="toc"><a href="#en-modes">With or without an account</a><a href="#en-guest">Without registering</a><a href="#en-register">With an account</a><a href="#en-create">Create a quote</a><a href="#en-invoice">Convert to invoice</a><a href="#en-trouble">Troubleshooting</a></div>
+
+    <h2 id="en-modes">1. Two ways to use the system</h2>
+    <details><summary>What is the difference between quoting with and without an account?</summary>
+    <table>
+      <tr><th></th><th>Without registering (guest)</th><th>With a free account</th></tr>
+      <tr><td>Create quotes and invoices</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Branding on the PDF</td><td>Mexicanos en Toronto branding</td><td>Your own logo and details</td></tr>
+      <tr><td>Sending by email</td><td>Open in your email app or copy with format</td><td>Direct Send button</td></tr>
+      <tr><td>Settings, saved products and clients</td><td>Limited</td><td>Full</td></tr>
+      <tr><td>Access from another device</td><td>No (same browser only)</td><td>Yes, with your email</td></tr>
+    </table>
+    </details>
+    <details><summary>How much does it cost?</summary>
+    <p>It is free. Creating an account costs nothing.</p>
+    </details>
+
+    <h2 id="en-guest">2. Manual: quoting without registering</h2>
+    <details><summary>Step by step</summary>
+    <ol>
+      <li>Open the Quotations home page and, under "Quote without registering", enter your name and a phone number or email. Business and city are optional. Click "Start quoting".</li>
+      <li>In the menu, open <b>Quotations</b> and click <b>New quote</b> (see section 4).</li>
+      <li>Click <b>Save</b>. Then print or save as PDF with the <b>Print</b> button.</li>
+      <li>To send it, use <b>Email</b>: "Open in my email app" opens a plain-text message; "Copy formatted email" copies the full design to paste into a new Gmail or Outlook message.</li>
+      <li>When the client accepts, change the status to <b>Accepted</b> and click <b>Convert to invoice</b> (see section 5).</li>
+    </ol>
+    </details>
+    <details><summary>Important things to know as a guest</summary>
+    <ul>
+      <li>Your quotes are tied to the browser you used. If you clear browser data or switch devices you will not see them. To keep them, register from the same browser and they move to your account.</li>
+      <li>There is a daily limit of new quotes for guests. If you reach it, register for free to continue.</li>
+      <li>PDFs carry this site's branding. To use your own logo, register.</li>
+    </ul>
+    </details>
+
+    <h2 id="en-register">3. Manual: creating an account</h2>
+    <details><summary>Step by step</summary>
+    <ol>
+      <li>Click "Register for free". Sign in with Google or with your email, depending on the options shown.</li>
+      <li>Fill in your details: name, business, phone, city, language and currency. The default currency is CAD (Canadian dollar). Accept the Privacy Notice and click "Create my account".</li>
+      <li>Open <b>Settings</b> and complete your company details: name, address, email, website, logo and colours.</li>
+      <li>In <b>Lists and taxes</b> check your taxes. For Ontario you should see <b>HST 13%</b>; you can add others.</li>
+      <li>Optional: in <b>Settings</b> adjust the number format, validity days, and the payment button (tick "Show payment button", enter the text and your link).</li>
+      <li>Save the <b>Clients</b> and <b>Products</b> you use often to fill quotes faster.</li>
+    </ol>
+    </details>
+    <details><summary>What happens to quotes I made before registering?</summary>
+    <p>If you register from the same browser, those quotes move to your new account.</p>
+    </details>
+
+    <h2 id="en-create">4. Creating a quote (both modes)</h2>
+    <details><summary>Step by step</summary>
+    <ol>
+      <li><b>Quotations &rarr; New quote.</b></li>
+      <li><b>Client:</b> type the name or pick a saved one; fill in "Bill to" and "Ship to" if needed. You can save it with "+ Save as client".</li>
+      <li><b>Quote details:</b> salesperson, payment terms, dates, etc.</li>
+      <li><b>Currency, language, discount and tax:</b> choose CAD and HST 13% for Ontario. The language sets the language of the PDF and email.</li>
+      <li><b>Lines:</b> description, unit cost, quantity and unit. Use "+ Add" for more lines. Totals and the amount in words are calculated automatically.</li>
+      <li>Click <b>Save</b>. The number is assigned automatically (for example QA0001-00).</li>
+    </ol>
+    </details>
+    <details><summary>How do revisions work?</summary>
+    <p>A draft quote can be edited freely. If it was already sent or its status changed and you edit it, a new revision is created (for example QA0001-01) and the previous one is kept. Only the latest revision can be converted to an invoice.</p>
+    </details>
+    <details><summary>How do I get the PDF?</summary>
+    <p>Click <b>Print</b> and, in your browser's print window, choose "Save as PDF".</p>
+    </details>
+
+    <h2 id="en-invoice">5. Converting a quote into an invoice (both modes)</h2>
+    <details><summary>Step by step</summary>
+    <ol>
+      <li>Open the quote and change its status to <b>Accepted</b> using the status selector.</li>
+      <li>The <b>Convert to invoice</b> button appears. Click it.</li>
+      <li>The invoice is created with the same details and lines and opens automatically. The quote becomes <b>Invoiced</b> and can no longer be edited.</li>
+      <li>On the invoice you can print it, email it and <b>record payments</b>. The status changes to "Partially paid" or "Paid" depending on what was collected.</li>
+    </ol>
+    <p>It works the same with or without an account.</p>
+    </details>
+
+    <h2 id="en-trouble">6. Troubleshooting</h2>
+    <details><summary>I see IVA 16% or pesos (MXN) instead of HST 13% and CAD</summary>
+    <p>Your account was created with a different setup. Fix it in two places: in <b>Settings</b> change the default currency to CAD, and in <b>Lists and taxes</b> delete IVA and add HST with rate 13. Quotes already saved keep their original tax.</p>
+    </details>
+    <details><summary>"Open in my email app" only shows plain text</summary>
+    <p>This is a limit of email apps: that button can only carry plain text. To keep the design use "Copy formatted email" and paste into a new email. With a registered account you can use the Send button.</p>
+    </details>
+    <details><summary>The payment button does not appear on the PDF</summary>
+    <p>In <b>Settings &rarr; Payments</b> tick "Show payment button", enter the button text and the full link (starting with https://) and save. It applies to new quotes and when reopening existing ones.</p>
+    </details>
+    <details><summary>I cannot see my quotes</summary>
+    <ul>
+      <li>If you quoted without registering, they only show on the same browser and device, and are lost if you cleared browser data.</li>
+      <li>Check that you signed in with the same email you used before.</li>
+      <li>Check the status filter in the list (set it to "All").</li>
+    </ul>
+    </details>
+    <details><summary>The "Convert to invoice" button is missing</summary>
+    <p>It only appears when the quote status is <b>Accepted</b> and it is the <b>latest revision</b>. If it was already invoiced, go to the Invoices section.</p>
+    </details>
+    <details><summary>I got "Your session expired"</summary>
+    <p>Sign in again. For security, sessions end after a while.</p>
+    </details>
+    <details><summary>I reached the daily quote limit</summary>
+    <p>Guests have a daily cap on new quotes. Register for free to continue without that limit, or try again tomorrow.</p>
+    </details>
+    <details><summary>The footer message on the PDF is in another language</summary>
+    <p>That text is stored with your company. Change it in <b>Settings &rarr; Footer message</b>.</p>
+    </details>
+    <details><summary>Sign in with Google does not open</summary>
+    <p>Allow pop-ups and third-party cookies for this site, or try another browser. You can also register with your email.</p>
+    </details>
+    <details><summary>Something is not working and it is not listed here</summary>
+    <p>Write to us at <a class="mail" href="#"></a> and tell us what you were doing; a screenshot helps.</p>
+    </details>
+  </article>
+</div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== EDIT HERE ===== */
+  var CONTACT_EMAIL = 'info@mexicanos-en-toronto.com';
+  /* ===================== */
+  var es = App.uiLang() === 'es', lang = es ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-l]'), function (a) { a.hidden = a.getAttribute('data-l') !== lang; });
+  Array.prototype.forEach.call(document.querySelectorAll('a.mail'), function (a) { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
+  var s = API.Session.get();
+  document.getElementById('lnkBack').textContent = es ? '\u2190 Volver a cotizaciones' : '\u2190 Back to quotations';
+  document.getElementById('lnkBack').href = (s && (s.email || s.guest) && s.companyId) ? 'quotes' : './';
+  if (s && (s.email || s.guest) && s.companyId) {
+    // Signed in (or guest): show the normal app menu, like every other page
+    var own = document.getElementById('langSlot'); own.parentNode.removeChild(own);
+    App.init({ active: 'faq' });
+  } else {
+    document.getElementById('langSlot').appendChild(App.langToggle());
+    if (window.Brand && Brand.ok) document.getElementById('hostBanner').innerHTML = Brand.banner(lang).replace(/<a class="btn primary"[^>]*>.*?<\/a>/, '');
+  }
+})();
+</script>
+</body>
+</html>
