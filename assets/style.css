@@ -157,6 +157,10 @@ html.sft .center { min-height: calc(100vh - 56px); }
 html.sft .host-banner { background: #f6ecec; border-bottom: 1px solid #e6cfcf; color: var(--sft-black); }
 
 /* Footer */
+/* Keep the footer at the bottom of the window on short pages */
+html.sft body { display: flex; flex-direction: column; min-height: 100vh; }
+html.sft body > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+html.sft body > .center { flex: 1 0 auto; }
 .sft-footer { background: #151515; color: rgba(255,255,255,.4); padding: 48px 24px 28px; margin-top: 48px; font-family: 'Poppins', sans-serif; }
 .sft-footer-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; align-items: start; }
 .sft-flogo { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; color: rgba(255,255,255,.6); margin-bottom: 10px; }
