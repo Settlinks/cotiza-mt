@@ -148,7 +148,12 @@ var App = (function () {
     $('#langSlot').appendChild(langToggle());
     document.documentElement.lang = uiLang();
     $('#signOut').onclick = function () {
-      API.Session.clear(); // a guest's quotes stay saved in this browser for next time
+      // Sessions are independent: signing out forgets everything about this person in this browser.
+      if (s.guest && !window.confirm(uiLang() === 'es'
+        ? 'Al salir como invitado ya no podrás ver estas cotizaciones en este navegador. Para conservarlas, regístrate gratis antes de salir. ¿Salir de todos modos?'
+        : 'If you sign out as a guest you will no longer see these quotes in this browser. To keep them, register for free before signing out. Sign out anyway?')) return;
+      API.Session.clear();
+      API.clearGuestKey();
       if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
       location.href = './';
     };
