@@ -117,6 +117,7 @@
         API.Session.set({ email: String(info.email).toLowerCase(), name: info.name, idToken: resp.credential });
         step2(String(info.email).toLowerCase(), info.name);
       } });
+      google.accounts.id.disableAutoSelect();
       google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', width: 340, text: 'signup_with' });
     };
     document.head.appendChild(sc);
