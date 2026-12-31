@@ -164,7 +164,7 @@
   }
 
   $('#addCompany').onclick = function () { $('#newCompany').hidden = false; this.hidden = true; };
-  $('#back').onclick = function () { API.Session.clear(); location.href = './'; };
+  $('#back').onclick = function () { API.Session.clear(); API.clearGuestKey(); location.href = './'; };
   $('#newCompany').onsubmit = function (e) {
     e.preventDefault();
     API.call('saveCompany', { companyId: '', company: { name: $('#ncName').value.trim(), language: $('#ncLang').value, currency: $('#ncCur').value,
@@ -183,6 +183,8 @@
     $('#guestForm').onsubmit = function (e) {
       e.preventDefault();
       if (!$('#gEmail').value.trim() && !$('#gPhone').value.trim()) return App.toast(L('Please enter an email or a phone number', 'Escribe un correo o un teléfono'), 'error');
+      // Filling in the form always starts a new, separate guest session (use "Continue my quotes" to return to the previous one).
+      API.clearGuestKey();
       API.Session.set({ guest: true, name: $('#gName').value.trim() });
       API.call('guestStart', { name: $('#gName').value, contactEmail: $('#gEmail').value, phone: $('#gPhone').value, business: $('#gBusiness').value })
         .then(afterSignIn).catch(function (err) { API.Session.clear(); App.fail(err); });
@@ -212,6 +214,7 @@
           afterSignIn();
         }
       });
+      google.accounts.id.disableAutoSelect(); // never silently reuse the previous Google account
       google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', width: 340, text: 'signin_with' });
     };
     document.head.appendChild(sc);
