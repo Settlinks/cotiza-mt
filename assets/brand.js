@@ -126,11 +126,11 @@ var Brand = (function () {
   }
 
   // Banner on app pages for guests and free plans: directory logo and sign-in / subscribe button.
-  function banner(l) {
+  function banner(l, noButton) {
     if (!data) return '';
     return '<div class="host-banner no-print">' + (data.logo ? '<img src="' + data.logo + '" alt="">' : '') +
       '<span>' + text('madeWith', l) + ' <b>' + App.esc(data.name) + '</b>' + (data.showWebsite && data.website ? ' &middot; ' + App.esc(data.website.replace(/^https?:\/\//, '')) : '') + '</span>' +
-      '<a class="btn primary" href="' + App.esc(data.signupUrl || data.website || './') + '">' + text('signin', l) + '</a></div>';
+      (noButton ? '' : '<a class="btn primary" href="' + App.esc(data.signupUrl || data.website || './') + '">' + text('signin', l) + '</a>') + '</div>';
   }
 
   return { data: data, ok: !!data, drawBand: function (cv, l) { if (data) drawBand(cv, l); }, encode: encode, decode: decode, required: required, protectPrint: protectPrint, banner: banner, text: text };
