@@ -61,6 +61,9 @@ var API = (function () {
     return k || '';
   }
 
+  // Forget this browser's guest identity, so the next visitor starts a completely separate session.
+  function clearGuestKey() { try { localStorage.removeItem('qs_guest_key'); } catch (e) {} }
+
   function callGoogle(action, params, s) {
     if (!cfg.apiUrl) return Promise.reject(new Error('The Apps Script URL is missing in assets/config.js'));
     // text/plain avoids a CORS preflight, which Apps Script does not answer.
@@ -87,5 +90,5 @@ var API = (function () {
     return cfg.mode === 'google' ? callGoogle(action, params, s) : callLocal(action, params, s);
   }
 
-  return { call: call, Session: Session, LocalStore: LocalStore, guestKey: guestKey, mode: cfg.mode };
+  return { call: call, Session: Session, LocalStore: LocalStore, guestKey: guestKey, clearGuestKey: clearGuestKey, mode: cfg.mode };
 })();
