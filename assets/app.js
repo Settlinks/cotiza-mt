@@ -163,7 +163,7 @@ var App = (function () {
       cfgCache = cfg;
       applyTheme(cfg.company);
       if (cfg.company.logoUrl && !s.guest) { var l = $('#brandLogo'); l.src = cfg.company.logoUrl; l.hidden = false; }
-      if (window.Brand && Brand.required(cfg.company)) nav.insertAdjacentHTML('afterend', Brand.banner(uiLang()));
+      if (window.Brand && Brand.required(cfg.company)) nav.insertAdjacentHTML('afterend', Brand.banner(uiLang(), true));
       return cfg;
     }).catch(function (e) { fail(e); throw e; });
   }
